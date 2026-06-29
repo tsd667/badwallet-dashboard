@@ -16,7 +16,18 @@ import { PhonePipe } from './shared/pipes/phone.pipe';
     @if (session.isLoggedIn()) {
       <header class="topbar">
         <div class="topbar-inner">
-          <a class="brand" [routerLink]="home()">Bad<span>Wallet</span></a>
+          <a class="brand" [routerLink]="home()">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#bwGold)"/>
+              <path d="M16 8l-6 8h5l-1 8 8-10h-5l3-6z" fill="#0d0d14"/>
+              <defs>
+                <linearGradient id="bwGold" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffe07a"/><stop offset="1" stop-color="#e7ae2e"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="brand-text">Bad<span class="brand-accent">Wallet</span></span>
+          </a>
 
           <nav class="nav">
             @if (session.isClient()) {
@@ -54,12 +65,14 @@ import { PhonePipe } from './shared/pipes/phone.pipe';
   styles: [`
     .topbar { background: var(--navy); color: #fff; }
     .topbar-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 24px; }
-    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
-    .brand span { color: var(--coral); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 30px; height: 30px; filter: drop-shadow(0 2px 6px rgba(255,200,60,.35)); }
+    .brand-text { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+    .brand-accent { color: var(--gold); }
     .nav { display: flex; gap: 6px; flex: 1; }
     .nav a { padding: 8px 13px; border-radius: 9px; font-size: .9rem; font-weight: 500; color: #c7cbe0; }
     .nav a:hover { background: var(--navy-700); color: #fff; }
-    .nav a.active { background: var(--navy-700); color: #fff; }
+    .nav a.active { background: var(--navy-700); color: var(--gold); }
     .topbar-right { display: flex; align-items: center; gap: 14px; }
     .balance-chip { background: var(--navy-700); padding: 6px 14px; border-radius: 10px; display: flex; flex-direction: column; line-height: 1.1; }
     .balance-label { font-size: .65rem; text-transform: uppercase; color: #9aa0c4; letter-spacing: .05em; }

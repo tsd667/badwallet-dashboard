@@ -15,7 +15,18 @@ import { Role } from '../../core/models/models';
   template: `
     <div class="auth-wrap">
       <div class="auth-card card">
-        <h1 class="brand">Bad<span>Wallet</span></h1>
+        <div class="brand-login">
+          <svg class="brand-mark-lg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#bwGold2)"/>
+            <path d="M16 8l-6 8h5l-1 8 8-10h-5l3-6z" fill="#0d0d14"/>
+            <defs>
+              <linearGradient id="bwGold2" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffe07a"/><stop offset="1" stop-color="#e7ae2e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1 class="brand-title">Bad<span class="brand-accent">Wallet</span></h1>
+        </div>
         <p class="page-sub">Connexion à l'espace de gestion</p>
 
         <div class="role-switch">
@@ -48,11 +59,13 @@ import { Role } from '../../core/models/models';
     .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
       background: radial-gradient(1200px 600px at 50% -10%, #2a3160 0%, var(--navy) 60%); }
     .auth-card { width: 100%; max-width: 400px; }
-    .brand { font-size: 1.8rem; font-weight: 800; margin: 0; }
-    .brand span { color: var(--coral); }
+    .brand-login { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .brand-mark-lg { width: 44px; height: 44px; filter: drop-shadow(0 3px 10px rgba(255,200,60,.4)); }
+    .brand-title { font-size: 1.9rem; font-weight: 800; margin: 0; }
+    .brand-accent { color: var(--gold); }
     .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 22px; background: var(--bg); padding: 5px; border-radius: 12px; }
     .role-btn { border: none; background: transparent; padding: 11px; border-radius: 9px; font-weight: 600; font-size: .9rem; color: var(--muted); }
-    .role-btn.on { background: #fff; color: var(--navy); box-shadow: var(--shadow); }
+    .role-btn.on { background: var(--gold); color: #1a1405; box-shadow: var(--shadow); }
     .hint { font-size: .78rem; color: var(--muted); margin-top: 14px; }
   `],
 })
