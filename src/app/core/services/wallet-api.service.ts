@@ -16,10 +16,10 @@ export class WalletApiService {
     return this.http.get<Page<Wallet>>(`${this.BASE}?page=${page}&size=${size}`);
   }
   getByPhone(phone: string): Observable<Wallet> {
-    return this.http.get<Wallet>(`${this.BASE}/${encodeURIComponent(phone)}`);
+    return this.http.get<Wallet>(`${this.BASE}/${phone}`);
   }
   getBalance(phone: string): Observable<BalanceResponse> {
-    return this.http.get<BalanceResponse>(`${this.BASE}/${encodeURIComponent(phone)}/balance`);
+    return this.http.get<BalanceResponse>(`${this.BASE}/${phone}/balance`);
   }
   create(body: CreateWalletRequest): Observable<Wallet> {
     return this.http.post<Wallet>(this.BASE, body);
@@ -40,6 +40,6 @@ export class WalletApiService {
     return this.http.post<PaymentResponse>(`${this.BASE}/pay-factures`, body);
   }
   transactions(phone: string): Observable<TransactionResponse[]> {
-    return this.http.get<TransactionResponse[]>(`${this.BASE}/${encodeURIComponent(phone)}/transactions`);
+    return this.http.get<TransactionResponse[]>(`${this.BASE}/${phone}/transactions`);
   }
 }
